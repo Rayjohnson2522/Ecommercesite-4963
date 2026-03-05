@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap');
+@import "tailwindcss";
+
+/* ── Cursor ── */
+* { cursor: none !important; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #050810; }
+::-webkit-scrollbar-thumb { background: #FF6B35; border-radius: 100px; }
+
+/* ── Base ── */
+html { scroll-behavior: auto; }
+body {
+  background-color: #050810;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── Typography ── */
+.font-display { font-family: 'Syne', sans-serif; }
+.font-serif  { font-family: 'Playfair Display', serif; }
+
+/* ── Grain overlay ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9000;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── 3D Product Viewer ── */
+.product-3d-scene {
+  transform-style: preserve-3d;
+  perspective: 1200px;
+}
+.product-3d-inner {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* ── Marquee ── */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+
+/* ── Shimmer text ── */
+@keyframes shimmer-move {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+.shimmer-text {
+  background: linear-gradient(90deg, #FF6B35 0%, #FFD700 30%, #00C2CB 60%, #FF6B35 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer-move 4s linear infinite;
+}
+
+/* ── Counter up ── */
+.counter-value { font-variant-numeric: tabular-nums; }
+
+/* ── Section reveal base (GSAP sets these) ── */
+.reveal-up   { opacity: 0; transform: translateY(60px); }
+.reveal-left { opacity: 0; transform: translateX(-60px); }
+.reveal-right{ opacity: 0; transform: translateX(60px); }
+.reveal-fade { opacity: 0; }
+
+/* ── Hero clip ── */
+.hero-clip {
+  clip-path: polygon(0 0, 100% 0, 100% 92%, 50% 100%, 0 92%);
+}
+
+/* ── Glow pulse ── */
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1);   }
+  50%       { opacity: 0.7; transform: scale(1.15);}
+}
+.glow-pulse { animation: glow-pulse 4s ease-in-out infinite; }
+
+/* ── Floating ── */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33%       { transform: translateY(-18px) rotate(1.5deg); }
+  66%       { transform: translateY(-8px) rotate(-1deg); }
+}
+.float-anim { animation: float-y 6s ease-in-out infinite; }
+
+/* ── Scroll indicator ── */
+@keyframes scroll-dot {
+  0%   { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(16px); }
+}
+.scroll-dot { animation: scroll-dot 1.6s ease-in-out infinite; }
+
+/* ── Line draw ── */
+@keyframes line-draw {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+/* ── Stats bar fill ── */
+@keyframes bar-fill {
+  from { width: 0%; }
+  to   { width: var(--target-w); }
+}
